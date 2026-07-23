@@ -58,14 +58,19 @@ while run:
     pygame.draw.arc(screen, (0, 255, 0), pygame.Rect(200, 400, 400, 400), 0, math.pi, 5)
     pygame.draw.arc(screen, (0, 255, 0), pygame.Rect(300, 500, 200, 200), 0, math.pi, 5)
 
-    # Degree lines
+    # Degree lines (90, 45, 135)
     pygame.draw.line(screen, GREEN, (screen_width/2, 200), (screen_width/2, screen_height), 2, )
     pygame.draw.line(screen, GREEN, (682.84, 317.157), (screen_width/2, screen_height), 2, )
     pygame.draw.line(screen, GREEN, (117.157, 317.157), (screen_width/2, screen_height), 2, )
 
+    # Sweeping line
     if angle is not None and distance is not None:
-        sweep_x, sweep_y = radarOnScreen(angle, 400)
-        pygame.draw.line(screen, GREEN, (origin_x, origin_y), (sweep_x, sweep_y), 2)
+        left_x, left_y = radarOnScreen(angle - 15, 400)
+        center_x, center_y = radarOnScreen(angle, 400)
+        right_x, right_y = radarOnScreen(angle + 15, 400)
+
+        pygame.draw.line(screen, GREEN, (origin_x, origin_y), (left_x, left_y), 2)
+        pygame.draw.line(screen, GREEN, (origin_x, origin_y), (right_x, right_y), 2)
 
     # reading data from ultrasonic sensor (red dots)
     pygame_x, pygame_y = radarOnScreen(angle, distance)
@@ -82,7 +87,7 @@ while run:
 
             screen.blit(dot, (int(x-8), int(y-8)))
 
-            detection[2] -= 5
+            detection[2] -= 10
         detections = [
             detection
             for detection in detections
